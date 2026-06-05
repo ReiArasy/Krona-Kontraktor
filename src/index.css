@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Custom palette: deep midnight blue and rich gold accents */
+  --color-bg-dark: #050B1A;
+  --color-bg-midnight: #02060F;
+  --color-bg-light: #0B132B;
+  --color-text-white: #F8FAFC;
+  --color-text-muted: #94A3B8;
+  --color-accent: #D4AF37;
+  --color-accent-hover: #E5C453;
+  --color-border-subtle: rgba(212, 175, 55, 0.15);
+  
+  --animate-fade-in: fade-in 1s ease-out forwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Base custom styles to reinforce the "visual manifesto" theme */
+html {
+  background-color: var(--color-bg-midnight);
+  color: var(--color-text-white);
+  font-family: var(--font-sans);
+  scroll-behavior: auto; /* Handled by Lenis in JS */
+  overflow-x: hidden;
+}
+
+/* High contrast beautiful selections */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-bg-midnight);
+}
+
+/* Hide default cursor on desktop when custom cursor is interactive */
+@media (min-width: 768px) and (pointer: fine) {
+  .custom-cursor-active,
+  .custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Hide scrollbar completely to look extremely monolithic and print-like */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-midnight);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.3);
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Sharp lines, no border radius */
+.sharp-card {
+  border-radius: 0px !important;
+}
+
+/* Lenis CSS integration */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  scroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+

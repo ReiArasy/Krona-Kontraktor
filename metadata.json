@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Krona",
+  "description": "PT. Krona Arsitektur Nusantara - Premium architectural portfolio and visual manifesto featuring immersive scroll experiences, deep midnight blue, and pristine gold accents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
